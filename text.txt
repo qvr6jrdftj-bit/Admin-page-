@@ -1,0 +1,52 @@
+/* --- Demo persistence for admin panel (paste into your script.js submit handlers) --- */
+
+// helper
+function saveLS(key, obj) {
+  const arr = JSON.parse(localStorage.getItem(key) || '[]');
+  arr.unshift(obj);
+  localStorage.setItem(key, JSON.stringify(arr));
+}
+
+/* When user submits withdrawal request (inside your existing submitWithdraw handler),
+   after a successful submit do: */
+const withdrawalObj = {
+  id: 'w-' + Date.now(),
+  requester: window.__WB_userWallet || 'demo',
+  to: wallet, // the address user entered
+  amount: amount, // numeric
+  status: 'pending',
+  when: Date.now()
+};
+saveLS('wb_withdrawals', withdrawalObj);
+
+/* When user starts deposit (inside startDeposit handler), after success: */
+const depositObj = {
+  id: 'd-' + Date.now(),
+  wallet: window.__WB_userWallet || 'demo',
+  amount: amount,
+  method: method,
+  status: 'pending',
+  when: Date.now()
+};
+saveLS('wb_deposits', depositObj);
+
+/* When user sends support message (inside sendSupport handler), after success: */
+const supportObj = {
+  id: 's-' + Date.now(),
+  name: name,
+  email: email,
+  wallet: window.__WB_userWallet || 'demo',
+  message: msg,
+  when: Date.now()
+};
+saveLS('wb_support', supportObj);
+
+/* When a wallet connects (in your connect flow), you can also record the user once:
+const userObj = {
+  address: window.__WB_userWallet,
+  walletType: walletType || 'MetaMask/Demo',
+  verified: true,
+  when: Date.now()
+};
+saveLS('wb_users', userObj);
+*/
